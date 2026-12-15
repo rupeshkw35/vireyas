@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { resort } from "@/data/resort";
+import { phoneHref, resort } from "@/data/resort";
 import { GuestForm } from "@/components/guest-form";
 import { Banner, TextLink } from "@/components/sections";
 
@@ -16,7 +16,7 @@ export default function Contact() {
       <Banner image="villa" title="Contact Us" label="Vireya Resort & Spa" />
       <section className="container space contact">
         <div className="prose">
-          <div className="eyebrow">Uluwatu, Indonesia</div>
+          <div className="eyebrow">{resort.office}</div>
           <h2>Get in touch</h2>
           <p>
             Our hosts can help you plan a stay, book a table or arrange an experience. For a change to an
@@ -31,7 +31,7 @@ export default function Contact() {
               <Mail />
               {resort.email}
             </a>
-            <a href={"tel:" + resort.phone.replaceAll(" ", "")}>
+            <a href={phoneHref}>
               <Phone />
               {resort.phone}
             </a>

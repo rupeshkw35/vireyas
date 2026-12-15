@@ -18,7 +18,6 @@ const menu: NavItem[] = [
       ["Special offers", "/offers"],
       ["Guest stories", "/testimonials"],
       ["FAQs", "/faqs"],
-      ["Contact us", "/contact"],
     ],
   },
   {
@@ -27,7 +26,6 @@ const menu: NavItem[] = [
     links: [["All rooms & suites", "/rooms"], ...rooms.map((r) => [r.title, "/rooms/" + r.slug])],
   },
   { label: "Dining", href: "/dining" },
-  { label: "Wellness", href: "/wellness" },
   {
     label: "Experiences",
     href: "/experiences",
@@ -39,6 +37,7 @@ const menu: NavItem[] = [
   },
   { label: "Gallery", href: "/gallery" },
   { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Header() {
@@ -107,9 +106,6 @@ export function Header() {
             )}
           </div>
         ))}
-        <Link className="mobile-only" href="/contact">
-          Contact
-        </Link>
       </nav>
       <Link className="book-link" href="/booking">
         Book a Stay <ArrowUpRight size={18} />

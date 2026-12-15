@@ -104,6 +104,34 @@ for (const width of [390, 1280]) {
   });
 }
 
+test("Contact shortcut, shared reservations details and Lestow credit", async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto("/");
+    if (width === 390) await page.getByLabel("Open navigation").click();
+    const nav = page.getByRole("navigation", { name: "Main" });
+    await expect(nav.getByRole("link", { name: "Wellness" })).toHaveCount(0);
+    await expect(nav.getByRole("link")).toHaveText(["Dining", "Gallery", "Blog", "Contact"]);
+    await nav.getByRole("link", { name: "Contact" }).click();
+    await expect(page).toHaveURL(/\/contact$/);
+    const footer = page.getByRole("contentinfo");
+    for (const container of [page.locator("address"), footer]) {
+      await expect(container).toContainText("1840 Palm Cove Lane, Miami Beach, FL 33139, USA");
+      await expect(container.getByRole("link", { name: "info@xyz.com" })).toHaveAttribute(
+        "href",
+        "mailto:info@xyz.com",
+      );
+      await expect(container.getByRole("link", { name: "+1 000-000-000" })).toHaveAttribute(
+        "href",
+        "tel:+1000000000",
+      );
+    }
+    const credit = footer.getByRole("link", { name: "Lestow" });
+    await expect(credit).toHaveAttribute("href", "https://lestow.com/");
+    await expect(credit).toHaveAttribute("target", "_blank");
+  }
+});
+
 test("Mobile navigation, gallery, FAQ and enquiries", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");

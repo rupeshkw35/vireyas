@@ -22,10 +22,13 @@ export type Photo = keyof typeof photos;
 export const resort = {
   name: "Vireya Resort & Spa",
   location: "Uluwatu, Bali",
-  address: "Jalan Pantai Suluban 18, Pecatu, Uluwatu, Bali 80361, Indonesia",
-  email: "stay@vireya.example",
-  phone: "+62 361 000 1818",
+  office: "US reservations office",
+  address: "1840 Palm Cove Lane, Miami Beach, FL 33139, USA",
+  email: "info@xyz.com",
+  phone: "+1 000-000-000",
 };
+
+export const phoneHref = "tel:" + resort.phone.replace(/[^+\d]/g, "");
 
 export const slides = [
   {

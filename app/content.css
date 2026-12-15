@@ -1,5 +1,5 @@
 .space {
-  padding-block: clamp(70px, 8vw, 135px);
+  padding-block: var(--section-padding);
 }
 .sand,
 .invite {
@@ -230,7 +230,7 @@
   align-items: center;
   text-align: center;
   flex-direction: column;
-  padding: 70px 5%;
+  padding: min(var(--section-padding), 52px) 5%;
 }
 .banner {
   position: relative;
@@ -239,7 +239,7 @@
   place-items: center;
   background: var(--green);
   min-height: clamp(390px, 55svh, 720px);
-  padding: calc(var(--header) + 48px) 6% 66px;
+  padding: calc(var(--header) + 28px) 6% 46px;
   color: white;
   text-align: center;
 }
@@ -394,7 +394,7 @@
 }
 .blog-archive {
   margin-top: clamp(50px, 6vw, 95px);
-  padding-top: clamp(42px, 5vw, 80px);
+  padding-top: min(var(--section-padding), 48px);
 }
 .blog-archive h2 {
   margin-bottom: 36px;
@@ -713,9 +713,6 @@ address svg {
   }
 }
 @media (max-width: 720px) {
-  .space {
-    padding-block: 56px;
-  }
   .banner {
     min-height: 365px;
   }
@@ -780,9 +777,6 @@ address svg {
   }
   .panorama {
     aspect-ratio: 1.35;
-  }
-  .invite {
-    padding-block: 50px;
   }
   .gallery-grid {
     grid-template-columns: 1fr 1fr;

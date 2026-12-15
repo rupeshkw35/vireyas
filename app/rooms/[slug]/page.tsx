@@ -3,6 +3,8 @@ import { rooms } from "@/data/resort";
 import { Banner, Checklist, RoomCards, TextLink } from "@/components/sections";
 import { StaySearch } from "@/components/stay-search";
 
+export const instant = false;
+
 export function generateStaticParams() {
   return rooms.map(({ slug }) => ({ slug }));
 }

@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 import { ArrowUp } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { Header } from "@/components/header";
-import { resort } from "@/data/resort";
+import { phoneHref, resort } from "@/data/resort";
 import "./globals.css";
 import "./stay.css";
 import "./content.css";
@@ -70,9 +70,12 @@ function Footer() {
         <div className="footer-grid">
           <div>
             <Brand />
-            <p>{resort.address}</p>
+            <p>
+              {resort.office}
+              <span>{resort.address}</span>
+            </p>
             <a href={"mailto:" + resort.email}>{resort.email}</a>
-            <a href={"tel:" + resort.phone.replaceAll(" ", "")}>{resort.phone}</a>
+            <a href={phoneHref}>{resort.phone}</a>
           </div>
           {groups.map(([name, ...links]) => (
             <div key={name}>
@@ -86,7 +89,13 @@ function Footer() {
           ))}
         </div>
         <div className="copyright">
-          © 2026 {resort.name}
+          <span>© 2026 {resort.name}</span>
+          <span className="credit">
+            Powered by{" "}
+            <a href="https://lestow.com/" target="_blank" rel="noopener noreferrer">
+              Lestow
+            </a>
+          </span>
           <a href="#top">
             Back to top <ArrowUp size={14} />
           </a>
