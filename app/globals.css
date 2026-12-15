@@ -8,12 +8,14 @@
   --line: #dcd9cf;
   --edge: clamp(24px, 4.6vw, 112px);
   --header: clamp(88px, 7.4vw, 112px);
+  --sticky-height: min(80px, var(--header));
 }
 * {
   box-sizing: border-box;
 }
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--sticky-height);
 }
 body {
   background: var(--ivory);
@@ -173,6 +175,7 @@ button {
 }
 .book-link {
   padding: 15px 24px;
+  white-space: nowrap;
   background: var(--ivory);
   color: var(--ink);
   font-size: 14px;
@@ -185,18 +188,27 @@ button {
   transform: translate(2px, -2px);
 }
 .header {
-  position: absolute;
+  --nav-height: var(--header);
+  position: sticky;
   top: 0;
   width: 100%;
   z-index: 15;
   color: white;
-  height: var(--header);
+  height: var(--nav-height);
+  margin-bottom: calc(-1 * var(--nav-height));
   display: flex;
   justify-content: space-between;
   padding-inline: var(--edge);
   align-items: center;
   gap: 22px;
-  border-bottom: 1px solid #ffffff42;
+  transition:
+    background-color 0.25s,
+    height 0.25s,
+    margin-bottom 0.25s;
+}
+.header.scrolled {
+  --nav-height: var(--sticky-height);
+  background-color: var(--green);
 }
 .brand {
   display: inline-flex;
@@ -223,7 +235,7 @@ button {
 .header nav {
   display: flex;
   align-items: center;
-  gap: clamp(19px, 2.45vw, 48px);
+  gap: clamp(18px, 2vw, 42px);
   font-size: clamp(14px, 1.04vw, 17px);
   font-weight: 500;
 }
@@ -474,7 +486,7 @@ footer {
   align-items: center;
   gap: 10px;
 }
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   .header {
     padding-inline: 3.3vw;
   }
@@ -497,7 +509,7 @@ footer {
     gap: 12px;
   }
 }
-@media (max-width: 970px) {
+@media (max-width: 1000px) {
   .mobile-only {
     display: block;
   }
@@ -522,7 +534,7 @@ footer {
     padding: 16px var(--edge) 30px;
     background: var(--green);
     font-size: 17px;
-    max-height: calc(100dvh - var(--header));
+    max-height: calc(100dvh - var(--nav-height));
     overflow-y: auto;
   }
   .navitem button,
@@ -531,7 +543,6 @@ footer {
     width: 100%;
     padding: 12px 0;
     justify-content: space-between;
-    border-bottom: 1px solid #fff3;
   }
   .navitem > button::after,
   .navitem > a::after {
@@ -665,6 +676,12 @@ footer {
   }
 }
 @media (max-width: 365px) {
+  .header {
+    gap: 10px;
+  }
+  .header .book-link {
+    padding-inline: 10px;
+  }
   .book-link svg {
     display: none;
   }

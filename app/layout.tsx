@@ -56,7 +56,7 @@ const groups = [
   ],
   [
     "More",
-    ["Island journal", "/blog"],
+    ["Blog", "/blog"],
     ["Guest stories", "/testimonials"],
     ["FAQs", "/faqs"],
     ["Contact us", "/contact"],

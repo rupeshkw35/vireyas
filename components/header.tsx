@@ -35,21 +35,25 @@ const menu: NavItem[] = [
       ["All experiences", "/experiences"],
       ...experiences.map((r) => [r.title, "/experiences/" + r.slug]),
       ["Weddings & events", "/services/weddings"],
-      ["Island journal", "/blog"],
     ],
   },
   { label: "Gallery", href: "/gallery" },
+  { label: "Blog", href: "/blog" },
 ];
 
 export function Header() {
   const [open, setOpen] = useState("");
   const [mobile, setMobile] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const root = useRef<HTMLElement>(null);
   const close = () => {
     setOpen("");
     setMobile(false);
   };
   useEffect(() => {
+    const updateHeader = () => setScrolled(window.scrollY > 24);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
     const outside = (e: Event) => {
       if (!root.current?.contains(e.target as Node)) close();
     };
@@ -61,6 +65,7 @@ export function Header() {
     document.addEventListener("keydown", key);
     window.addEventListener("popstate", close);
     return () => {
+      window.removeEventListener("scroll", updateHeader);
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("focusin", outside);
       document.removeEventListener("keydown", key);
@@ -69,7 +74,7 @@ export function Header() {
   }, []);
   return (
     <header
-      className={"header" + (mobile ? " expanded" : "")}
+      className={"header" + (scrolled ? " scrolled" : "") + (mobile ? " expanded" : "")}
       ref={root}
       onClick={(e) => {
         if ((e.target as Element).closest("a")) close();

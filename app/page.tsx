@@ -1,4 +1,5 @@
 import { Hero } from "@/components/hero";
+import { BlogSection } from "@/components/blog";
 import { Facilities } from "@/components/facilities";
 import { Reviews } from "@/components/reviews";
 import { FeatureCards, Questions, RoomCards, Split, TextLink, Invitation } from "@/components/sections";
@@ -53,7 +54,8 @@ export default function Home() {
         <FeatureCards items={experiences} path="/experiences" />
       </section>
       <Reviews />
-      <section className="faq-layout container space">
+      <BlogSection />
+      <section className="faq-layout container space top-line">
         <div>
           <div className="eyebrow">Before you arrive</div>
           <h2>Common questions</h2>

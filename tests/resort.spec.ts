@@ -72,6 +72,38 @@ for (const width of [390, 1440]) {
   });
 }
 
+for (const width of [390, 1280]) {
+  test("Sticky navigation and blog reading at " + width + "px", async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto("/");
+    const header = page.getByRole("banner");
+    await expect(header).toHaveCSS("border-bottom-width", "0px");
+    await expect(header).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    const blog = page.getByRole("region", { name: "Blog", exact: true });
+    await blog.evaluate((node) => node.scrollIntoView({ behavior: "instant" }));
+    await expect(header).toHaveCSS("background-color", "rgb(24, 62, 54)");
+    await expect(header).toHaveCSS("border-bottom-width", "0px");
+    expect((await header.boundingBox())?.y).toBe(0);
+    await expect(blog.getByRole("link", { name: /Read article/ })).toHaveCount(3);
+    await blog.getByRole("link", { name: /At the sambal table/ }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("At the sambal table");
+    await expect(page.getByRole("article").getByRole("heading", { level: 2 })).toHaveCount(5);
+    await expect(page.getByRole("article").locator("figcaption")).toBeVisible();
+    const related = page.getByRole("region", { name: "Related posts" });
+    await related.getByRole("link", { name: /A slow day in Uluwatu/ }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("A slow day in Uluwatu");
+    await page.evaluate(() => window.scrollTo({ top: 600, behavior: "instant" }));
+    if (width === 390) await page.getByLabel("Open navigation").click();
+    await header.getByRole("link", { name: "Blog" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("The Vireya Blog");
+    await expect(header).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await page.getByRole("link", { name: /The first hour of the day/ }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("The first hour of the day");
+    await page.getByRole("link", { name: "Back to blog" }).click();
+    await expect(page).toHaveURL(/\/blog$/);
+  });
+}
+
 test("Mobile navigation, gallery, FAQ and enquiries", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
