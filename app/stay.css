@@ -1,0 +1,271 @@
+.stay-search {
+  width: min(80%, 1150px);
+  padding: 16px;
+  background: var(--ivory);
+  color: var(--ink);
+  border-radius: 5px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.05fr 1fr;
+  align-items: center;
+  position: relative;
+  box-shadow: 0 8px 40px #141b171a;
+}
+.stay-field {
+  position: relative;
+}
+.field-toggle {
+  width: 100%;
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: clamp(12px, 1.3vw, 23px);
+  padding: 3px clamp(18px, 2.1vw, 42px);
+  line-height: 1.4;
+}
+.arrival .field-toggle {
+  padding-left: clamp(12px, 1.5vw, 32px);
+}
+.arrival,
+.departure {
+  border-right: 1px solid #d9d7cf;
+}
+.field-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--gold);
+  stroke-width: 1.45;
+}
+.field-label {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.17em;
+  color: #786143;
+}
+.value {
+  display: block;
+  margin-top: 5px;
+  line-height: 1.1;
+  font:
+    600 clamp(18px, 1.45vw, 23px)/1.2 var(--serif),
+    serif;
+  letter-spacing: -0.018em;
+}
+.field-chevron {
+  margin-left: auto;
+}
+.field-toggle:hover .value,
+.field-toggle[aria-expanded="true"] .value {
+  color: var(--gold);
+}
+.check-btn {
+  padding: 0 12px;
+  height: clamp(66px, 5.1vw, 83px);
+  gap: clamp(10px, 1.5vw, 28px);
+}
+.picker {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + 38px);
+  left: -16px;
+  width: 336px;
+  max-width: 94vw;
+  background: var(--ivory);
+  border-radius: 5px;
+  padding: 22px;
+  box-shadow: 0 8px 50px #07140d42;
+}
+.picker-title,
+.calendar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.picker {
+  scroll-margin-block: 40px;
+}
+.picker-title {
+  font:
+    600 26px var(--serif),
+    serif;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.picker-title button,
+.calendar-heading button,
+.stepper button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.calendar-heading {
+  margin: 12px 0;
+  font-size: 15px;
+}
+.calendar-heading svg {
+  width: 17px;
+}
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: center;
+  text-align: center;
+  font-size: 14px;
+}
+.calendar-days span {
+  color: var(--gold);
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+.calendar-days button {
+  aspect-ratio: 1;
+}
+.calendar-days button.between,
+.picker button:not(.btn):hover:enabled {
+  background: var(--sand);
+  color: var(--green);
+}
+.calendar-days button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 18px 0;
+}
+.stepper span {
+  margin-right: auto;
+}
+.stepper button {
+  border: 1px solid var(--line);
+}
+.stepper small {
+  display: block;
+  color: var(--body);
+}
+.guests .btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+}
+.guests .picker p {
+  font-size: 13px;
+}
+@media (max-width: 1100px) {
+  .stay-search {
+    width: 90%;
+    padding: 12px;
+  }
+  .field-toggle {
+    padding: 2px 16px;
+  }
+  .field-icon {
+    width: 21px;
+  }
+  .check-btn {
+    font-size: 14px;
+  }
+  .guests .picker {
+    left: auto;
+    right: 0;
+  }
+}
+@media (max-width: 900px) {
+  .field-toggle {
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .field-chevron {
+    display: none;
+  }
+  .stay-search {
+    grid-template-columns: 1fr 1fr 1fr 1.2fr;
+  }
+  .check-btn {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .check-btn svg {
+    width: 16px;
+  }
+}
+@media (max-width: 720px) {
+  .stay-search {
+    grid-template-columns: 1fr 1fr;
+    width: 90%;
+    padding: 14px;
+    max-width: 520px;
+  }
+  .departure {
+    border-right: 0;
+  }
+  .arrival .field-toggle,
+  .field-toggle {
+    padding: 3px 9px;
+    gap: 10px;
+  }
+  .departure .field-toggle {
+    padding-left: 16px;
+  }
+  .field-label {
+    font-size: 9.5px;
+  }
+  .field-icon {
+    width: 19px;
+    height: 19px;
+  }
+  .guests,
+  .check-btn {
+    grid-column: 1/-1;
+  }
+  .guests {
+    margin: 12px 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .guests .field-chevron {
+    display: block;
+  }
+  .guests .field-toggle > span {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .guests .value {
+    margin-top: 0;
+  }
+  .check-btn {
+    height: 49px;
+    font-size: 14px;
+    gap: 16px;
+  }
+  .picker,
+  .guests .picker {
+    position: fixed;
+    inset: auto 0 18px;
+    width: min(92vw, 360px);
+    max-height: 88dvh;
+    overflow: auto;
+    margin: auto;
+    box-shadow: 0 0 0 150vh #10251d80;
+  }
+}
+@media (max-width: 390px) {
+  .field-icon {
+    width: 16px;
+  }
+  .arrival .field-toggle,
+  .field-toggle {
+    padding-inline: 4px;
+    gap: 7px;
+  }
+  .departure .field-toggle {
+    padding-left: 10px;
+  }
+  .value {
+    font-size: 16px;
+  }
+}
